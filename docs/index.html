@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Business Impact Calculator</title>
+<meta name="description" content="Estimate ROI, productivity gains, payback and adoption-adjusted savings for an AI initiative. Runs entirely in your browser." />
+<meta property="og:title" content="AI Business Impact Calculator" />
+<meta property="og:description" content="ROI, productivity, automation and adoption -- computed in your browser." />
+<meta property="og:image" content="og-image.png" />
+<style>
+  :root{
+    --bg:#070a13; --surface:#0b0f19; --surface-2:#0f1525;
+    --line:#1b2336; --line-strong:#2a3550;
+    --ink:#f8fafc; --fg:#dbe2ee; --muted:#93a1b8; --faint:#5d6b85;
+    --cyan:#22d3ee; --blue:#3b82f6; --emerald:#10b981;
+    --radius:14px;
+    --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    --mono:'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(34,211,238,.06), transparent),
+      var(--bg);
+    color:var(--fg); font-family:var(--sans); line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:32px 20px 64px}
+  header{margin-bottom:28px}
+  .eyebrow{color:var(--cyan); font-size:12px; letter-spacing:3px; font-weight:700; text-transform:uppercase}
+  h1{color:var(--ink); font-size:clamp(28px,5vw,40px); margin:8px 0 6px; font-weight:800}
+  .sub{color:var(--muted); font-size:16px; margin:0}
+  .accent-bar{height:3px;width:120px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--blue));margin-top:14px}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+  @media(max-width:840px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+  .card h2{font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--faint); margin:0 0 16px; font-weight:700}
+  .field{margin-bottom:14px}
+  .field label{display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:6px}
+  .field input{
+    width:100%; background:var(--surface-2); border:1px solid var(--line-strong); color:var(--ink);
+    border-radius:10px; padding:10px 12px; font-family:var(--mono); font-size:14px; outline:none;
+  }
+  .field input:focus{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+  .results{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media(max-width:480px){.results{grid-template-columns:1fr}}
+  .metric{background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .metric .k{font-size:12px; color:var(--muted); margin-bottom:4px}
+  .metric .v{font-size:22px; font-weight:800; font-family:var(--mono); color:var(--ink)}
+  .metric.cyan .v{color:var(--cyan)} .metric.blue .v{color:var(--blue)} .metric.emerald .v{color:var(--emerald)}
+  .note{color:var(--faint); font-size:12px; margin-top:18px}
+  .note a{color:var(--muted)}
+  footer{margin-top:36px; padding-top:20px; border-top:1px solid var(--line); color:var(--faint); font-size:13px; display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:space-between}
+  footer a{color:var(--muted); text-decoration:none}
+  footer a:hover{color:var(--cyan)}
+  code{font-family:var(--mono); color:var(--fg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Business Impact</div>
+    <h1>AI Business Impact Calculator</h1>
+    <p class="sub">Estimate ROI, payback, productivity and adoption-adjusted savings for an AI initiative. Everything is computed in your browser &mdash; nothing is uploaded.</p>
+    <div class="accent-bar"></div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Assumptions</h2>
+
+      <div class="field">
+        <label for="investment"><span>Investment (upfront)</span></label>
+        <input id="investment" type="number" min="1" step="1000" value="180000" />
+      </div>
+      <div class="field">
+        <label for="benefit"><span>Annual benefit (override)</span><span class="muted">0 = use productivity</span></label>
+        <input id="benefit" type="number" min="0" step="1000" value="0" />
+      </div>
+      <div class="field">
+        <label for="recurring"><span>Recurring cost / year</span></label>
+        <input id="recurring" type="number" min="0" step="1000" value="60000" />
+      </div>
+      <div class="field">
+        <label for="employees"><span>Employees in scope</span></label>
+        <input id="employees" type="number" min="0" step="1" value="40" />
+      </div>
+      <div class="field">
+        <label for="tasks"><span>Tasks / employee / month</span></label>
+        <input id="tasks" type="number" min="0" step="10" value="480" />
+      </div>
+      <div class="field">
+        <label for="minutes"><span>Minutes saved / task</span></label>
+        <input id="minutes" type="number" min="0" step="0.5" value="6" />
+      </div>
+      <div class="field">
+        <label for="automation"><span>Automation / assist rate</span><span class="muted">0&ndash;1</span></label>
+        <input id="automation" type="number" min="0" max="1" step="0.05" value="0.45" />
+      </div>
+      <div class="field">
+        <label for="rate"><span>Loaded hourly cost</span></label>
+        <input id="rate" type="number" min="0" step="1" value="38" />
+      </div>
+      <div class="field">
+        <label for="discount"><span>Discount rate</span><span class="muted">e.g. 0.10</span></label>
+        <input id="discount" type="number" min="0" max="1" step="0.01" value="0.10" />
+      </div>
+      <div class="field">
+        <label for="years"><span>Horizon (years)</span></label>
+        <input id="years" type="number" min="1" max="10" step="1" value="3" />
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Estimated impact</h2>
+      <div class="results">
+        <div class="metric cyan"><div class="k">ROI (horizon)</div><div class="v" id="o_roi">&mdash;</div></div>
+        <div class="metric cyan"><div class="k">Payback period</div><div class="v" id="o_payback">&mdash;</div></div>
+        <div class="metric cyan"><div class="k">Net benefit</div><div class="v" id="o_net">&mdash;</div></div>
+        <div class="metric cyan"><div class="k">NPV</div><div class="v" id="o_npv">&mdash;</div></div>
+        <div class="metric blue"><div class="k">Annual hours saved</div><div class="v" id="o_hours">&mdash;</div></div>
+        <div class="metric blue"><div class="k">FTE-equivalent</div><div class="v" id="o_fte">&mdash;</div></div>
+        <div class="metric blue"><div class="k">Annual savings</div><div class="v" id="o_savings">&mdash;</div></div>
+        <div class="metric emerald"><div class="k">Annual benefit used</div><div class="v" id="o_benefit">&mdash;</div></div>
+      </div>
+      <p class="note">
+        The annual benefit defaults to the modelled labour savings. Enter a non-zero
+        &ldquo;Annual benefit&rdquo; to override it. The same formulas power the Python
+        package &amp; CLI in this repo.
+      </p>
+      <p class="note">
+        Illustrative only &mdash; not financial advice. Garbage in, garbage out: the
+        output is only as good as your assumptions.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <span>Santiago Santa Mar&iacute;a Morales &middot; Head of AI FDE LATAM, Google Cloud</span>
+    <span><a href="https://github.com/santismm/ai-business-impact-calculator">GitHub repo</a> &middot; <a href="https://santismm.com">santismm.com</a></span>
+  </footer>
+</div>
+
+<script>
+  // Mirrors src/impact: same constant and same formulas as the Python package.
+  var HOURS_PER_FTE_YEAR = 1840.0;
+
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+
+  function fmtMoney(x){
+    if (!isFinite(x)) return "—";
+    return Math.round(x).toLocaleString("en-US");
+  }
+  function fmtPct(x){ return isFinite(x) ? x.toFixed(1) + "%" : "—"; }
+
+  function compute(){
+    var investment = num("investment");
+    var benefitOverride = num("benefit");
+    var recurring = num("recurring");
+    var employees = num("employees");
+    var tasks = num("tasks");
+    var minutes = num("minutes");
+    var automation = Math.min(1, Math.max(0, num("automation")));
+    var rate = num("rate");
+    var discount = num("discount");
+    var years = Math.max(1, Math.round(num("years")));
+
+    // Productivity (mirrors productivity.py)
+    var tasksPerYear = tasks * 12 * employees;
+    var effMinutes = minutes * automation;
+    var hoursSaved = tasksPerYear * effMinutes / 60.0;
+    var fte = hoursSaved / HOURS_PER_FTE_YEAR;
+    var savings = hoursSaved * rate;
+
+    // Annual benefit: override if > 0, else use modelled savings.
+    var annualBenefit = benefitOverride > 0 ? benefitOverride : savings;
+
+    // ROI (mirrors roi.py, no ramp)
+    var totalBenefit = annualBenefit * years;
+    var totalCost = investment + recurring * years;
+    var netBenefit = totalBenefit - totalCost;
+    var roiPct = totalCost > 0 ? (netBenefit / totalCost) * 100.0 : NaN;
+
+    // Payback from steady-state net annual cash flow.
+    var steadyNet = annualBenefit - recurring;
+    var paybackMonths = steadyNet > 0 ? (investment / steadyNet) * 12.0 : null;
+
+    // NPV: -investment + sum_{t=1..years} (annualBenefit - recurring)/(1+r)^t
+    var npv = -investment;
+    for (var t = 1; t <= years; t++){
+      npv += (annualBenefit - recurring) / Math.pow(1 + discount, t);
+    }
+
+    document.getElementById("o_roi").textContent = fmtPct(roiPct);
+    document.getElementById("o_payback").textContent =
+      paybackMonths === null ? "never" : paybackMonths.toFixed(1) + " mo";
+    document.getElementById("o_net").textContent = fmtMoney(netBenefit);
+    document.getElementById("o_npv").textContent = fmtMoney(npv);
+    document.getElementById("o_hours").textContent = fmtMoney(hoursSaved);
+    document.getElementById("o_fte").textContent = isFinite(fte) ? fte.toFixed(2) : "—";
+    document.getElementById("o_savings").textContent = fmtMoney(savings);
+    document.getElementById("o_benefit").textContent = fmtMoney(annualBenefit);
+  }
+
+  document.querySelectorAll("input").forEach(function(el){
+    el.addEventListener("input", compute);
+  });
+  compute();
+</script>
+</body>
+</html>

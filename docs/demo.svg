@@ -1,0 +1,36 @@
+<svg viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono','SF Mono',ui-monospace,monospace">
+  <defs>
+    <linearGradient id="dbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070a13"/>
+      <stop offset="1" stop-color="#0a0e1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="430" fill="url(#dbg)"/>
+
+  <!-- terminal window -->
+  <rect x="20" y="20" width="840" height="390" rx="12" fill="#0b0f19" stroke="#1b2336"/>
+  <rect x="20" y="20" width="840" height="38" rx="12" fill="#0f1525"/>
+  <rect x="20" y="46" width="840" height="12" fill="#0f1525"/>
+  <circle cx="44" cy="39" r="6" fill="#ff5f57"/>
+  <circle cx="64" cy="39" r="6" fill="#febc2e"/>
+  <circle cx="84" cy="39" r="6" fill="#28c840"/>
+  <text x="440" y="43" fill="#5d6b85" font-size="12" text-anchor="middle">impact -- scenario customer_support</text>
+
+  <g font-size="13">
+    <text x="40" y="86" fill="#22d3ee">$ <tspan fill="#dbe2ee">impact scenario customer_support</tspan></text>
+    <text x="40" y="110" fill="#f8fafc">Scenario: Customer Support  [customer_support]</text>
+    <text x="40" y="132" fill="#93a1b8">  AI assist for ticket drafting, summarisation and triage.</text>
+    <text x="40" y="154" fill="#dbe2ee">  Employees in scope   : <tspan fill="#f8fafc">40</tspan></text>
+    <text x="40" y="176" fill="#dbe2ee">  Hours saved / year   : <tspan fill="#3b82f6">10,368</tspan></text>
+    <text x="40" y="198" fill="#dbe2ee">  FTE-equivalent       : <tspan fill="#3b82f6">5.63</tspan></text>
+    <text x="40" y="220" fill="#dbe2ee">  Annual cost savings  : <tspan fill="#3b82f6">393,984</tspan></text>
+    <text x="40" y="242" fill="#dbe2ee">  Investment / recurring: <tspan fill="#f8fafc">180,000 / 60,000</tspan></text>
+    <text x="40" y="264" fill="#dbe2ee">  ROI (3y)            : <tspan fill="#22d3ee" font-weight="700">228.3%</tspan></text>
+    <text x="40" y="286" fill="#dbe2ee">  Net benefit          : <tspan fill="#22d3ee">821,952</tspan></text>
+    <text x="40" y="308" fill="#dbe2ee">  Payback period       : <tspan fill="#22d3ee">6.5 months</tspan></text>
+    <text x="40" y="330" fill="#dbe2ee">  NPV                  : <tspan fill="#22d3ee">650,569</tspan></text>
+    <text x="40" y="352" fill="#dbe2ee">  Avg adoption (ramp)  : <tspan fill="#10b981">42.5%</tspan></text>
+    <text x="40" y="374" fill="#dbe2ee">  Adoption-adj savings : <tspan fill="#10b981">167,443</tspan></text>
+    <text x="40" y="398" fill="#22d3ee">$ <tspan fill="#5d6b85">_</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,89 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" font-family="'Inter','Space Grotesk',system-ui,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070a13"/>
+      <stop offset="1" stop-color="#0a0e1a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2a3550"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="600" fill="url(#bg)"/>
+
+  <!-- title -->
+  <text x="44" y="56" fill="#f8fafc" font-size="26" font-weight="700">ai-business-impact-calculator</text>
+  <text x="44" y="82" fill="#93a1b8" font-size="14">Estimate ROI, productivity, automation and adoption for AI initiatives -- offline</text>
+  <rect x="44" y="96" width="120" height="3" fill="url(#accent)" rx="1.5"/>
+
+  <!-- INPUTS column -->
+  <text x="44" y="146" fill="#5d6b85" font-size="12" font-weight="600" letter-spacing="2">ASSUMPTIONS</text>
+  <g>
+    <rect x="44" y="160" width="220" height="300" rx="14" fill="#0b0f19" stroke="#1b2336"/>
+    <text x="64" y="190" fill="#dbe2ee" font-size="15" font-weight="600">Inputs you control</text>
+    <line x1="64" y1="202" x2="244" y2="202" stroke="#1b2336"/>
+    <text x="64" y="228" fill="#93a1b8" font-size="13">Investment &amp; recurring cost</text>
+    <text x="64" y="254" fill="#93a1b8" font-size="13">Annual benefit</text>
+    <text x="64" y="280" fill="#93a1b8" font-size="13">Employees in scope</text>
+    <text x="64" y="306" fill="#93a1b8" font-size="13">Tasks / period</text>
+    <text x="64" y="332" fill="#93a1b8" font-size="13">Minutes saved / task</text>
+    <text x="64" y="358" fill="#93a1b8" font-size="13">Automation / assist rate</text>
+    <text x="64" y="384" fill="#93a1b8" font-size="13">Loaded hourly cost</text>
+    <text x="64" y="410" fill="#93a1b8" font-size="13">Discount rate &amp; horizon</text>
+    <text x="64" y="436" fill="#93a1b8" font-size="13">Adoption ceiling / ramp</text>
+  </g>
+
+  <!-- MODELS column -->
+  <text x="400" y="146" fill="#5d6b85" font-size="12" font-weight="600" letter-spacing="2">MODELS (src/impact)</text>
+  <g>
+    <rect x="400" y="160" width="220" height="86" rx="12" fill="#0f1525" stroke="#2a3550"/>
+    <text x="420" y="190" fill="#22d3ee" font-size="15" font-weight="700">roi.py</text>
+    <text x="420" y="212" fill="#93a1b8" font-size="12">ROI %, net benefit,</text>
+    <text x="420" y="230" fill="#93a1b8" font-size="12">payback, multi-year NPV</text>
+
+    <rect x="400" y="258" width="220" height="86" rx="12" fill="#0f1525" stroke="#2a3550"/>
+    <text x="420" y="288" fill="#3b82f6" font-size="15" font-weight="700">productivity.py</text>
+    <text x="420" y="310" fill="#93a1b8" font-size="12">hours saved, FTE-equiv,</text>
+    <text x="420" y="328" fill="#93a1b8" font-size="12">annual cost savings</text>
+
+    <rect x="400" y="356" width="220" height="86" rx="12" fill="#0f1525" stroke="#2a3550"/>
+    <text x="420" y="386" fill="#10b981" font-size="15" font-weight="700">adoption.py</text>
+    <text x="420" y="408" fill="#93a1b8" font-size="12">S-curve / staged ramp,</text>
+    <text x="420" y="426" fill="#93a1b8" font-size="12">impact realized over time</text>
+  </g>
+  <rect x="400" y="454" width="220" height="42" rx="10" fill="#0b0f19" stroke="#1b2336"/>
+  <text x="510" y="480" fill="#dbe2ee" font-size="13" text-anchor="middle" font-weight="600">scenarios.py  (combine)</text>
+
+  <!-- OUTPUTS column -->
+  <text x="756" y="146" fill="#5d6b85" font-size="12" font-weight="600" letter-spacing="2">OUTPUTS</text>
+  <g>
+    <rect x="756" y="160" width="200" height="300" rx="14" fill="#0b0f19" stroke="#1b2336"/>
+    <text x="776" y="190" fill="#dbe2ee" font-size="15" font-weight="600">Decision metrics</text>
+    <line x1="776" y1="202" x2="936" y2="202" stroke="#1b2336"/>
+    <text x="776" y="230" fill="#22d3ee" font-size="14" font-weight="600">ROI %</text>
+    <text x="776" y="258" fill="#22d3ee" font-size="14" font-weight="600">Net benefit</text>
+    <text x="776" y="286" fill="#22d3ee" font-size="14" font-weight="600">Payback (months)</text>
+    <text x="776" y="314" fill="#22d3ee" font-size="14" font-weight="600">NPV</text>
+    <text x="776" y="342" fill="#3b82f6" font-size="14" font-weight="600">Hours saved / yr</text>
+    <text x="776" y="370" fill="#3b82f6" font-size="14" font-weight="600">FTE-equivalent</text>
+    <text x="776" y="398" fill="#3b82f6" font-size="14" font-weight="600">Annual savings</text>
+    <text x="776" y="426" fill="#10b981" font-size="14" font-weight="600">Adoption-adjusted</text>
+  </g>
+
+  <!-- arrows -->
+  <line x1="266" y1="310" x2="396" y2="310" stroke="#2a3550" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="622" y1="310" x2="752" y2="310" stroke="#2a3550" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- surfaces row -->
+  <rect x="44" y="500" width="436" height="68" rx="12" fill="#0f1525" stroke="#2a3550"/>
+  <text x="64" y="528" fill="#f8fafc" font-size="14" font-weight="700">Interactive web calculator</text>
+  <text x="64" y="550" fill="#93a1b8" font-size="12">docs/index.html -- GitHub Pages, JS mirrors the Python formulas</text>
+
+  <rect x="520" y="500" width="436" height="68" rx="12" fill="#0f1525" stroke="#2a3550"/>
+  <text x="540" y="528" fill="#f8fafc" font-size="14" font-weight="700">Command-line interface</text>
+  <text x="540" y="550" fill="#93a1b8" font-size="12">cli.py -- impact roi / productivity / scenario / demo</text>
+</svg>

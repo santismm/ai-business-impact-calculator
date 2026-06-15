@@ -1,0 +1,6 @@
+# The core package has NO runtime dependencies -- it runs on the Python
+# standard library, fully offline.
+#
+# Development / CI only:
+pytest>=8
+ruff>=0.6
